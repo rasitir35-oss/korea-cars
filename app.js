@@ -1,4 +1,4 @@
-/* KOREALINE — Client Interactivity */
+/* KOREALINE — Compact Interactive Client */
 (() => {
   "use strict";
 
@@ -7,24 +7,28 @@
   const STORAGE_KEY = "korealine_request_draft_v1";
   const MAX_FILES = 5;
 
+  const CAR_MODELS = [
+    { name: "BMW X5", tag: "Кроссовер · Германия", src: "./assets/car_bmw_x5.webp" },
+    { name: "Mercedes-Benz E-Class", tag: "Седан · Германия", src: "./assets/car_mercedes_e_class.webp" },
+    { name: "Audi Q7", tag: "Кроссовер · Германия", src: "./assets/car_audi_q7.webp" },
+    { name: "Porsche Cayenne", tag: "Кроссовер · Германия", src: "./assets/car_porsche_cayenne.webp" },
+    { name: "Kia Carnival", tag: "Минивэн · Корея", src: "./assets/car_kia_carnival.webp" },
+    { name: "Hyundai Palisade", tag: "Кроссовер · Корея", src: "./assets/car_hyundai_palisade.webp" },
+    { name: "Genesis GV80", tag: "Кроссовер · Корея", src: "./assets/car_genesis_gv80.webp" },
+    { name: "Kia Sorento", tag: "Кроссовер · Корея", src: "./assets/car_kia_sorento.webp" }
+  ];
+
   const LIGHTBOX_ITEMS = [
-    { src: "./assets/car_bmw_x5.webp", title: "BMW X5 — Кроссовер (Германия)" },
-    { src: "./assets/car_mercedes_e_class.webp", title: "Mercedes-Benz E-Class — Седан (Германия)" },
-    { src: "./assets/car_audi_q7.webp", title: "Audi Q7 — Кроссовер (Германия)" },
-    { src: "./assets/car_porsche_cayenne.webp", title: "Porsche Cayenne — Кроссовер (Германия)" },
-    { src: "./assets/car_kia_carnival.webp", title: "Kia Carnival — Минивэн (Корея)" },
-    { src: "./assets/car_hyundai_palisade.webp", title: "Hyundai Palisade — Кроссовер (Корея)" },
-    { src: "./assets/car_genesis_gv80.webp", title: "Genesis GV80 — Кроссовер (Корея)" },
-    { src: "./assets/car_kia_sorento.webp", title: "Kia Sorento — Кроссовер (Корея)" },
-    { src: "./assets/process_inspection.webp", title: "Проверка кузова, ЛКП и видеоотчёт до покупки" },
-    { src: "./assets/gallery_interior_luxury.webp", title: "Уровень салонов и комплектаций в Корее" },
-    { src: "./assets/process_logistics_port.webp", title: "Отправка автомобильным паромом из порта" }
+    ...CAR_MODELS.map((c) => ({ src: c.src, title: `${c.name} — ${c.tag}` })),
+    { src: "./assets/process_inspection.webp", title: "Осмотр кузова, ЛКП и видеоотчёт" },
+    { src: "./assets/gallery_interior_luxury.webp", title: "Подберём любую комплектацию и салон" },
+    { src: "./assets/process_logistics_port.webp", title: "Отправка паромом и таможня РФ" }
   ];
 
   // ---------- Toast ----------
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
-  function showToast(msg, duration = 3200) {
+  function showToast(msg, duration = 3000) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("is-visible");
@@ -70,15 +74,12 @@
 
   function onScroll() {
     const y = window.scrollY || document.documentElement.scrollTop;
-    if (header) header.classList.toggle("is-scrolled", y > 28);
+    if (header) header.classList.toggle("is-scrolled", y > 24);
     if (progressBar) {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (y / max) * 100));
-      progressBar.style.width = `${pct.toFixed(2)}%`;
+      progressBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100)).toFixed(2)}%`;
     }
-    if (scrollTopBtn) {
-      scrollTopBtn.classList.toggle("is-visible", y > 480);
-    }
+    if (scrollTopBtn) scrollTopBtn.classList.toggle("is-visible", y > 420);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -102,44 +103,11 @@
 
   if (burgerBtn && mobileDrawer) {
     burgerBtn.addEventListener("click", () => {
-      const expanded = burgerBtn.getAttribute("aria-expanded") === "true";
-      setDrawerOpen(!expanded);
+      setDrawerOpen(burgerBtn.getAttribute("aria-expanded") !== "true");
     });
     mobileDrawer.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setDrawerOpen(false));
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
-        setDrawerOpen(false);
-      }
-    });
-  }
-
-  // ---------- Marquee Tap Pause ----------
-  const marqueeBand = document.getElementById("marquee-band");
-  if (marqueeBand) {
-    marqueeBand.addEventListener("click", () => {
-      marqueeBand.classList.toggle("is-paused");
-    });
-  }
-
-  // ---------- Reveal on Scroll ----------
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
   // ---------- Gallery Filters ----------
@@ -156,8 +124,7 @@
       });
       carCards.forEach((card) => {
         const cats = (card.dataset.categories || "").split(" ");
-        const show = filter === "all" || cats.includes(filter);
-        card.classList.toggle("is-hidden", !show);
+        card.classList.toggle("is-hidden", filter !== "all" && !cats.includes(filter));
       });
     });
   });
@@ -174,7 +141,7 @@
   const lbStage = document.getElementById("lb-stage");
 
   let lbIndex = 0;
-  let lastFocus = null;
+  let lbLastFocus = null;
 
   function buildThumbs() {
     if (!lbThumbs) return;
@@ -207,8 +174,7 @@
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCounter) lbCounter.textContent = `${lbIndex + 1} / ${LIGHTBOX_ITEMS.length}`;
     if (lbThumbs) {
-      const thumbBtns = lbThumbs.querySelectorAll(".lb-thumb");
-      thumbBtns.forEach((b, i) => {
+      lbThumbs.querySelectorAll(".lb-thumb").forEach((b, i) => {
         const active = i === lbIndex;
         b.classList.toggle("is-active", active);
         if (active) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -218,11 +184,11 @@
 
   function openLightbox(idx) {
     if (!lightbox) return;
-    lastFocus = document.activeElement;
+    lbLastFocus = document.activeElement;
     showLightboxSlide(idx);
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    syncBodyScrollLock();
     if (lbClose) lbClose.focus();
   }
 
@@ -230,8 +196,16 @@
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    syncBodyScrollLock();
+    if (lbLastFocus && typeof lbLastFocus.focus === "function") lbLastFocus.focus();
+  }
+
+  function syncBodyScrollLock() {
+    const anyOpen =
+      (lightbox && lightbox.classList.contains("is-open")) ||
+      (carModal && carModal.classList.contains("is-open")) ||
+      (policyModal && policyModal.classList.contains("is-open"));
+    document.body.style.overflow = anyOpen ? "hidden" : "";
   }
 
   document.querySelectorAll("[data-lightbox-index]").forEach((el) => {
@@ -250,16 +224,8 @@
     });
   }
 
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox || !lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") showLightboxSlide(lbIndex - 1);
-    if (e.key === "ArrowRight") showLightboxSlide(lbIndex + 1);
-  });
-
-  // Touch swipe in lightbox
+  // Lightbox swipe
   let touchStartX = 0;
-  let touchEndX = 0;
   if (lbStage) {
     lbStage.addEventListener(
       "touchstart",
@@ -271,17 +237,80 @@
     lbStage.addEventListener(
       "touchend",
       (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const delta = touchEndX - touchStartX;
-        if (Math.abs(delta) > 45) {
-          showLightboxSlide(delta > 0 ? lbIndex - 1 : lbIndex + 1);
-        }
+        const delta = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 45) showLightboxSlide(delta > 0 ? lbIndex - 1 : lbIndex + 1);
       },
       { passive: true }
     );
   }
 
-  // ---------- Form State & Preview ----------
+  // ---------- Car Detail Modal ----------
+  const carModal = document.getElementById("car-modal");
+  const carModalImg = document.getElementById("car-modal-img");
+  const carModalTag = document.getElementById("car-modal-tag");
+  const carModalTitle = document.getElementById("car-modal-title");
+  const carModalCloseBtn = document.getElementById("close-car-modal-btn");
+  const carModalZoomBtn = document.getElementById("car-modal-zoom-btn");
+  const carModalRequestBtn = document.getElementById("car-modal-request-btn");
+  let activeCarIdx = 0;
+
+  function openCarModal(idx) {
+    const car = CAR_MODELS[idx];
+    if (!car || !carModal) return;
+    activeCarIdx = idx;
+    if (carModalImg) {
+      carModalImg.src = car.src;
+      carModalImg.alt = `${car.name} из Южной Кореи`;
+    }
+    if (carModalTag) carModalTag.textContent = car.tag;
+    if (carModalTitle) carModalTitle.textContent = car.name;
+    carModal.classList.add("is-open");
+    carModal.setAttribute("aria-hidden", "false");
+    syncBodyScrollLock();
+    if (carModalCloseBtn) carModalCloseBtn.focus();
+  }
+
+  function closeCarModal() {
+    if (!carModal) return;
+    carModal.classList.remove("is-open");
+    carModal.setAttribute("aria-hidden", "true");
+    syncBodyScrollLock();
+  }
+
+  carCards.forEach((card) => {
+    const idx = parseInt(card.dataset.carId, 10);
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!Number.isNaN(idx)) openCarModal(idx);
+    });
+    card.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target === card) {
+        e.preventDefault();
+        if (!Number.isNaN(idx)) openCarModal(idx);
+      }
+    });
+  });
+
+  if (carModalCloseBtn) carModalCloseBtn.addEventListener("click", closeCarModal);
+  if (carModal) {
+    carModal.addEventListener("click", (e) => {
+      if (e.target === carModal) closeCarModal();
+    });
+  }
+  if (carModalZoomBtn) {
+    carModalZoomBtn.addEventListener("click", () => {
+      openLightbox(activeCarIdx);
+    });
+  }
+  if (carModalRequestBtn) {
+    carModalRequestBtn.addEventListener("click", () => {
+      const car = CAR_MODELS[activeCarIdx];
+      closeCarModal();
+      if (car) selectModelAndScroll(car.name);
+    });
+  }
+
+  // ---------- 2-Step Form ----------
   const fields = {
     model: document.getElementById("f-model"),
     year: document.getElementById("f-year"),
@@ -295,14 +324,43 @@
     comment: document.getElementById("f-comment")
   };
 
-  let chipValues = {
-    engineType: "",
-    gearbox: ""
-  };
+  let chipValues = { engineType: "", gearbox: "" };
+  let activeStep = 1;
 
+  const tab1 = document.getElementById("tab-step-1");
+  const tab2 = document.getElementById("tab-step-2");
+  const panel1 = document.getElementById("form-step-1");
+  const panel2 = document.getElementById("form-step-2");
+  const stepFill = document.getElementById("form-progress-fill");
+  const nextStepBtn = document.getElementById("next-step-btn");
+  const prevStepBtn = document.getElementById("prev-step-btn");
   const previewEl = document.getElementById("request-preview");
   const draftBadge = document.getElementById("draft-indicator");
   const formSection = document.getElementById("request-form");
+
+  function setStep(step, scrollToForm = false) {
+    activeStep = step === 2 ? 2 : 1;
+    const isOne = activeStep === 1;
+    if (tab1) {
+      tab1.classList.toggle("is-active", isOne);
+      tab1.setAttribute("aria-selected", String(isOne));
+    }
+    if (tab2) {
+      tab2.classList.toggle("is-active", !isOne);
+      tab2.setAttribute("aria-selected", String(!isOne));
+    }
+    if (panel1) panel1.hidden = !isOne;
+    if (panel2) panel2.hidden = isOne;
+    if (stepFill) stepFill.style.width = isOne ? "50%" : "100%";
+    if (scrollToForm && formSection) {
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  if (tab1) tab1.addEventListener("click", () => setStep(1));
+  if (tab2) tab2.addEventListener("click", () => setStep(2));
+  if (nextStepBtn) nextStepBtn.addEventListener("click", () => setStep(2, true));
+  if (prevStepBtn) prevStepBtn.addEventListener("click", () => setStep(1, true));
 
   function valOrDefault(v) {
     const t = (v || "").trim();
@@ -345,18 +403,13 @@
 
   function saveDraft() {
     try {
-      const data = {
-        fields: {},
-        chipValues: { ...chipValues }
-      };
+      const data = { fields: {}, chipValues: { ...chipValues } };
       Object.keys(fields).forEach((k) => {
         data.fields[k] = fields[k] ? fields[k].value : "";
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       if (draftBadge) draftBadge.textContent = "Черновик сохранён";
-    } catch (_) {
-      // Storage unavailable
-    }
+    } catch (_) {}
   }
 
   function updateChipHighlights() {
@@ -375,9 +428,7 @@
   }
 
   function renderPreview() {
-    if (previewEl) {
-      previewEl.textContent = buildMessage();
-    }
+    if (previewEl) previewEl.textContent = buildMessage();
   }
 
   function loadDraft() {
@@ -397,12 +448,24 @@
         chipValues.gearbox = typeof data.chipValues.gearbox === "string" ? data.chipValues.gearbox : "";
       }
       if (draftBadge) draftBadge.textContent = "Черновик восстановлен";
-    } catch (_) {
-      // Ignore corrupt draft
-    }
+    } catch (_) {}
   }
 
-  // Bind input events
+  function selectModelAndScroll(modelName) {
+    if (!fields.model || !modelName) return;
+    setStep(1);
+    fields.model.value = modelName;
+    renderPreview();
+    saveDraft();
+    if (formSection) formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      fields.model.classList.add("is-highlighted");
+      fields.model.focus({ preventScroll: true });
+      setTimeout(() => fields.model.classList.remove("is-highlighted"), 1500);
+    }, 360);
+    showToast(`Выбрана модель: ${modelName}`);
+  }
+
   Object.values(fields).forEach((el) => {
     if (!el) return;
     el.addEventListener("input", () => {
@@ -412,7 +475,6 @@
     });
   });
 
-  // Bind form chips
   document.querySelectorAll("[data-chip-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.chipTarget;
@@ -428,28 +490,12 @@
     });
   });
 
-  // Model pickers ("Хочу такую" + "Также часто привозим" chips)
   document.querySelectorAll("[data-select-model]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const modelName = btn.dataset.selectModel;
-      if (fields.model && modelName) {
-        fields.model.value = modelName;
-        renderPreview();
-        saveDraft();
-        if (formSection) {
-          formSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        setTimeout(() => {
-          fields.model.classList.add("is-highlighted");
-          fields.model.focus({ preventScroll: true });
-          setTimeout(() => fields.model.classList.remove("is-highlighted"), 1600);
-        }, 420);
-        showToast(`Выбрана модель: ${modelName}`);
-      }
+      selectModelAndScroll(btn.dataset.selectModel);
     });
   });
 
-  // Clear Form
   const clearBtn = document.getElementById("clear-form-btn");
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
@@ -462,6 +508,7 @@
       renderThumbs();
       updateChipHighlights();
       renderPreview();
+      setStep(1);
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch (_) {}
@@ -470,12 +517,12 @@
     });
   }
 
-  // ---------- File Attachments (up to 5) ----------
+  // ---------- Photo Uploads (up to 5) ----------
   const fileInput = document.getElementById("f-photos");
   const thumbsGrid = document.getElementById("photo-thumbs");
   const photoCountEl = document.getElementById("photo-count");
   const sharePhotosBtn = document.getElementById("share-photos-btn");
-  let attachedFiles = []; // [{ file, url }]
+  let attachedFiles = [];
 
   function renderThumbs() {
     if (!thumbsGrid) return;
@@ -501,41 +548,30 @@
       wrap.appendChild(rm);
       thumbsGrid.appendChild(wrap);
     });
-    if (photoCountEl) {
-      photoCountEl.textContent = `${attachedFiles.length} / ${MAX_FILES}`;
+    if (photoCountEl) photoCountEl.textContent = `${attachedFiles.length} / ${MAX_FILES}`;
+    if (sharePhotosBtn) {
+      const ok =
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function" &&
+        attachedFiles.length > 0 &&
+        navigator.canShare({ files: attachedFiles.map((f) => f.file) });
+      sharePhotosBtn.hidden = !ok;
     }
-    updateSharePhotosVisibility();
-  }
-
-  function updateSharePhotosVisibility() {
-    if (!sharePhotosBtn) return;
-    const canShareFiles =
-      typeof navigator.share === "function" &&
-      typeof navigator.canShare === "function" &&
-      attachedFiles.length > 0 &&
-      navigator.canShare({ files: attachedFiles.map((f) => f.file) });
-    sharePhotosBtn.hidden = !canShareFiles;
   }
 
   if (fileInput) {
     fileInput.addEventListener("change", () => {
-      const incoming = Array.from(fileInput.files || []).filter((f) =>
-        f.type.startsWith("image/")
-      );
-      if (incoming.length === 0) return;
+      const incoming = Array.from(fileInput.files || []).filter((f) => f.type.startsWith("image/"));
+      if (!incoming.length) return;
       const room = MAX_FILES - attachedFiles.length;
       if (room <= 0) {
-        showToast(`Можно прикрепить не более ${MAX_FILES} фото`);
+        showToast(`Максимум ${MAX_FILES} фото`);
         fileInput.value = "";
         return;
       }
       const accepted = incoming.slice(0, room);
-      accepted.forEach((file) => {
-        attachedFiles.push({ file, url: URL.createObjectURL(file) });
-      });
-      if (incoming.length > room) {
-        showToast(`Добавлено ${accepted.length} фото (максимум ${MAX_FILES})`);
-      }
+      accepted.forEach((file) => attachedFiles.push({ file, url: URL.createObjectURL(file) }));
+      if (incoming.length > room) showToast(`Добавлено ${accepted.length} фото (максимум ${MAX_FILES})`);
       fileInput.value = "";
       renderThumbs();
       renderPreview();
@@ -544,22 +580,19 @@
 
   if (sharePhotosBtn) {
     sharePhotosBtn.addEventListener("click", async () => {
-      const files = attachedFiles.map((x) => x.file);
       try {
         await navigator.share({
           title: "KOREALINE | Подбор автомобиля",
           text: buildMessage(),
-          files
+          files: attachedFiles.map((x) => x.file)
         });
       } catch (err) {
-        if (err && err.name !== "AbortError") {
-          showToast("Не удалось открыть системное меню отправки");
-        }
+        if (err && err.name !== "AbortError") showToast("Не удалось открыть меню отправки");
       }
     });
   }
 
-  // ---------- Action Buttons: WA / TG / Copy ----------
+  // ---------- Send Buttons ----------
   const waBtn = document.getElementById("send-wa-btn");
   const tgBtn = document.getElementById("send-tg-btn");
   const copyBtn = document.getElementById("copy-request-btn");
@@ -568,8 +601,7 @@
     waBtn.addEventListener("click", () => {
       const msg = buildMessage();
       const copyPromise = copyText(msg);
-      const url = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
       copyPromise.then((ok) => {
         showToast(ok ? "Анкета скопирована и открыта в WhatsApp" : "Открыт WhatsApp — проверьте текст анкеты");
       });
@@ -580,14 +612,13 @@
     tgBtn.addEventListener("click", () => {
       const msg = buildMessage();
       const copyPromise = copyText(msg);
-      const url = `https://t.me/${PHONE_TG}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://t.me/${PHONE_TG}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
       copyPromise.then((ok) => {
         showToast(
           ok
             ? "Анкета скопирована — если текст не подставился в Telegram, просто вставьте и отправьте"
-            : "Открыт Telegram — если текст не подставился, нажмите «Скопировать анкету»",
-          4600
+            : "Открыт Telegram — если текст не подставился, нажмите «Скопировать»",
+          4400
         );
       });
     });
@@ -596,7 +627,7 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const ok = await copyText(buildMessage());
-      showToast(ok ? "Анкета скопирована в буфер обмена" : "Не удалось скопировать текст");
+      showToast(ok ? "Анкета скопирована" : "Не удалось скопировать");
     });
   }
 
@@ -616,21 +647,20 @@
   if (shareSiteBtn) {
     shareSiteBtn.addEventListener("click", async () => {
       const url = window.location.href;
-      const shareData = {
-        title: "KOREALINE — Автомобили из Южной Кореи",
-        text: "Подбор, проверка и доставка автомобилей из Южной Кореи под ключ в Россию.",
-        url
-      };
       if (typeof navigator.share === "function") {
         try {
-          await navigator.share(shareData);
+          await navigator.share({
+            title: "KOREALINE — Авто из Южной Кореи",
+            text: "Подбор, проверка и доставка авто из Южной Кореи под ключ в РФ.",
+            url
+          });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
       }
       const ok = await copyText(url);
-      showToast(ok ? "Ссылка на сайт скопирована" : "Скопируйте ссылку из адресной строки");
+      showToast(ok ? "Ссылка скопирована" : "Скопируйте ссылку из адресной строки");
     });
   }
 
@@ -639,29 +669,40 @@
   const openPolicyBtn = document.getElementById("open-policy-btn");
   const closePolicyBtn = document.getElementById("close-policy-btn");
 
-  function setModalOpen(open) {
+  function setPolicyOpen(open) {
     if (!policyModal) return;
     policyModal.classList.toggle("is-open", open);
     policyModal.setAttribute("aria-hidden", String(!open));
-    document.body.style.overflow = open ? "hidden" : "";
+    syncBodyScrollLock();
   }
 
-  if (openPolicyBtn) openPolicyBtn.addEventListener("click", () => setModalOpen(true));
-  if (closePolicyBtn) closePolicyBtn.addEventListener("click", () => setModalOpen(false));
+  if (openPolicyBtn) openPolicyBtn.addEventListener("click", () => setPolicyOpen(true));
+  if (closePolicyBtn) closePolicyBtn.addEventListener("click", () => setPolicyOpen(false));
   if (policyModal) {
     policyModal.addEventListener("click", (e) => {
-      if (e.target === policyModal) setModalOpen(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && policyModal.classList.contains("is-open")) {
-        setModalOpen(false);
-      }
+      if (e.target === policyModal) setPolicyOpen(false);
     });
   }
 
-  // Init form draft + preview
+  // Global Escape handler (closes topmost layer first)
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (lightbox && lightbox.classList.contains("is-open")) closeLightbox();
+      else if (carModal && carModal.classList.contains("is-open")) closeCarModal();
+      else if (policyModal && policyModal.classList.contains("is-open")) setPolicyOpen(false);
+      else if (mobileDrawer && mobileDrawer.classList.contains("is-open")) setDrawerOpen(false);
+      return;
+    }
+    if (lightbox && lightbox.classList.contains("is-open")) {
+      if (e.key === "ArrowLeft") showLightboxSlide(lbIndex - 1);
+      if (e.key === "ArrowRight") showLightboxSlide(lbIndex + 1);
+    }
+  });
+
+  // Init
   loadDraft();
   updateChipHighlights();
   renderThumbs();
   renderPreview();
+  setStep(1);
 })();

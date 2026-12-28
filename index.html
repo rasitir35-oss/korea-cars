@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0E13" />
-  <title>KOREALINE — Подбор и доставка автомобилей из Южной Кореи под ключ в Россию</title>
-  <meta name="description" content="Подбор, проверка и доставка автомобилей из Южной Кореи под ключ через таможню в Россию. Фото- и видеоотчёт до покупки. Индивидуальная анкета подбора." />
+  <title>KOREALINE — Автомобили из Южной Кореи под ключ в Россию</title>
+  <meta name="description" content="Подбор, проверка и доставка автомобилей из Южной Кореи под ключ через таможню в РФ. Видеообзор, фото дефектов и индивидуальный расчёт." />
 
   <!-- Open Graph / Telegram / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="KOREALINE" />
   <meta property="og:title" content="KOREALINE — Автомобили из Южной Кореи под ключ в РФ" />
-  <meta property="og:description" content="Подбираем и проверяем автомобили по вашим параметрам с фото- и видеоотчётом до покупки, оформляем таможню и доставку в ваш город." />
+  <meta property="og:description" content="Подбор, проверка с видеообзором, таможня и доставка автомобилей из Южной Кореи в ваш город." />
   <meta property="og:url" content="https://rasitir35-oss.github.io/korea-cars/" />
   <meta property="og:image" content="https://rasitir35-oss.github.io/korea-cars/assets/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -64,8 +64,14 @@
       <symbol id="icon-chevron-right" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/>
       </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+      </symbol>
       <symbol id="icon-upload" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/>
       </symbol>
     </defs>
   </svg>
@@ -85,8 +91,7 @@
 
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#gallery">Авто</a>
-        <a href="#inspection">Проверка</a>
-        <a href="#process">Этапы</a>
+        <a href="#process">Проверка и этапы</a>
         <a href="#request-form">Анкета</a>
         <a href="#faq">Вопросы</a>
       </nav>
@@ -97,7 +102,7 @@
           href="https://wa.me/79640128722"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Написать в WhatsApp +7 964 012 87 22"
+          aria-label="WhatsApp +7 964 012 87 22"
           title="WhatsApp"
         >
           <svg><use href="#icon-wa" /></svg>
@@ -107,7 +112,7 @@
           href="https://t.me/+79640128722"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Написать в Telegram +7 964 012 87 22"
+          aria-label="Telegram +7 964 012 87 22"
           title="Telegram"
         >
           <svg><use href="#icon-tg" /></svg>
@@ -134,20 +139,19 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <nav aria-label="Мобильная навигация">
       <a href="#gallery">Авто</a>
-      <a href="#inspection">Проверка</a>
-      <a href="#process">Этапы</a>
+      <a href="#process">Проверка и этапы</a>
       <a href="#request-form">Анкета</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <a href="#request-form" class="btn btn--primary">Заполнить анкету</a>
+      <a href="#request-form" class="btn btn--primary">Подобрать авто</a>
       <a href="tel:+79640128722" class="drawer-phone num">+7 964 012 87 22</a>
     </div>
   </div>
 
   <!-- MAIN -->
   <main id="top">
-    <!-- HERO -->
+    <!-- COMPACT HERO -->
     <section class="hero" aria-label="Главный экран">
       <div class="hero-media">
         <img
@@ -162,233 +166,149 @@
 
       <div class="hero-body">
         <div class="container hero-layout">
-          <div>
+          <div class="hero-copy">
             <div class="status-badge">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Подбор из Южной Кореи · Под ключ в РФ</span>
+              <span>Южная Корея · Под ключ в РФ</span>
             </div>
-            <h1 class="hero-title">Любой автомобиль из Южной Кореи под ключ в Россию</h1>
-            <p class="hero-subtitle">
-              Подбираем варианты по вашим параметрам, проверяем историю, кузов, ЛКП и пробег с фото- и видеоотчётом до покупки, оформляем таможню и организуем доставку в ваш город.
-            </p>
+            <h1 class="hero-title">Авто из Южной Кореи под ключ в Россию</h1>
+            <p class="hero-subtitle">Видеообзор и проверка перед выкупом · Таможня · Доставка в ваш город</p>
           </div>
 
-          <div>
+          <div class="hero-cta-block">
             <div class="hero-cta-wrap">
-              <a href="#request-form" class="btn btn--primary btn--sheen">Заполнить анкету</a>
-              <a href="#gallery" class="btn btn--ghost">Примеры авто</a>
+              <a href="#request-form" class="btn btn--primary btn--sheen">Подобрать авто</a>
+              <a href="#gallery" class="btn btn--ghost">Смотреть модели</a>
             </div>
             <p class="hero-meta-note">
-              Связь по подбору и вопросам:
               <a href="https://wa.me/79640128722" target="_blank" rel="noopener noreferrer" class="num">+7 964 012 87 22</a>
-              (WhatsApp и Telegram)
+              · WhatsApp и Telegram
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CURVED MAIN SHEET -->
+    <!-- MAIN SHEET -->
     <div class="content-sheet">
-      <!-- FLOATING FILTER BAR -->
-      <div class="container filter-dock-wrap reveal">
-        <div class="filter-bar" role="group" aria-label="Фильтр примеров автомобилей">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" class="filter-btn" data-filter="german" aria-pressed="false">Немецкие</button>
-          <button type="button" class="filter-btn" data-filter="korean" aria-pressed="false">Корейские</button>
-          <button type="button" class="filter-btn" data-filter="suv" aria-pressed="false">Кроссоверы</button>
-          <button type="button" class="filter-btn" data-filter="sedan" aria-pressed="false">Седаны</button>
-          <button type="button" class="filter-btn" data-filter="minivan" aria-pressed="false">Минивэны</button>
-        </div>
-      </div>
-
-      <!-- MARQUEE -->
-      <div class="marquee-band" id="marquee-band" title="Нажмите или наведите, чтобы поставить на паузу">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-item">Подбор по вашим параметрам <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Проверка кузова и пробега <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Фото- и видеоотчёт до покупки <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Таможня под ключ в РФ <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Доставка в ваш город <span class="marquee-dot" aria-hidden="true"></span></span>
-          </div>
-          <div class="marquee-group" aria-hidden="true">
-            <span class="marquee-item">Подбор по вашим параметрам <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Проверка кузова и пробега <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Фото- и видеоотчёт до покупки <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Таможня под ключ в РФ <span class="marquee-dot" aria-hidden="true"></span></span>
-            <span class="marquee-item">Доставка в ваш город <span class="marquee-dot" aria-hidden="true"></span></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- GALLERY -->
-      <section class="section" id="gallery">
+      <!-- COMPACT GALLERY -->
+      <section class="section section--gallery" id="gallery">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow">Популярные направления</span>
-            <h2 class="section-title">Примеры автомобилей из Южной Кореи</h2>
-            <p class="section-lead">
-              Подбираем не только модели из витрины, но и любые автомобили под ваш запрос. Нажмите на фото для просмотра в полном размере или выберите «Хочу такую», чтобы сразу подставить модель в анкету.
-            </p>
+          <div class="gallery-head">
+            <div class="gallery-title-wrap">
+              <h2 class="section-title">Популярные модели</h2>
+              <span class="section-sub-inline">Нажмите на авто — покажем детали проверки</span>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Фильтр автомобилей">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все</button>
+              <button type="button" class="filter-btn" data-filter="german" aria-pressed="false">Немецкие</button>
+              <button type="button" class="filter-btn" data-filter="korean" aria-pressed="false">Корейские</button>
+              <button type="button" class="filter-btn" data-filter="suv" aria-pressed="false">Кроссоверы</button>
+              <button type="button" class="filter-btn" data-filter="sedan" aria-pressed="false">Седаны</button>
+              <button type="button" class="filter-btn" data-filter="minivan" aria-pressed="false">Минивэны</button>
+            </div>
           </div>
 
-          <div class="gallery-grid reveal">
-            <!-- 1. BMW X5 -->
-            <article class="car-card" data-categories="german suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="0" aria-label="Открыть фото BMW X5">
-                <img src="./assets/car_bmw_x5.webp" alt="BMW X5 из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+          <div class="gallery-grid">
+            <!-- 0. BMW X5 -->
+            <article class="car-card" data-categories="german suv" data-car-id="0" tabindex="0" role="button" aria-label="Подробнее о BMW X5">
+              <div class="car-photo">
+                <img src="./assets/car_bmw_x5.webp" alt="BMW X5 из Южной Кореи" width="1200" height="675" loading="eager" decoding="async" />
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Немецкий</span>
-                </div>
+                <span class="car-tag">Кроссовер · Германия</span>
                 <h3 class="car-name">BMW X5</h3>
-                <p class="car-desc">Динамичный SUV с богатым оснащением и полным приводом.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="BMW X5">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="0">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 2. Mercedes-Benz E-Class -->
-            <article class="car-card" data-categories="german sedan">
-              <button type="button" class="car-photo-btn" data-lightbox-index="1" aria-label="Открыть фото Mercedes-Benz E-Class">
-                <img src="./assets/car_mercedes_e_class.webp" alt="Mercedes-Benz E-Class из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+            <!-- 1. Mercedes-Benz E-Class -->
+            <article class="car-card" data-categories="german sedan" data-car-id="1" tabindex="0" role="button" aria-label="Подробнее о Mercedes-Benz E-Class">
+              <div class="car-photo">
+                <img src="./assets/car_mercedes_e_class.webp" alt="Mercedes-Benz E-Class из Южной Кореи" width="1200" height="675" loading="eager" decoding="async" />
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Седан</span>
-                  <span class="car-tag">Немецкий</span>
-                </div>
+                <span class="car-tag">Седан · Германия</span>
                 <h3 class="car-name">Mercedes-Benz E-Class</h3>
-                <p class="car-desc">Бизнес-седан с высоким комфортом и современными ассистентами.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Mercedes-Benz E-Class">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="1">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 3. Audi Q7 -->
-            <article class="car-card" data-categories="german suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="2" aria-label="Открыть фото Audi Q7">
+            <!-- 2. Audi Q7 -->
+            <article class="car-card" data-categories="german suv" data-car-id="2" tabindex="0" role="button" aria-label="Подробнее об Audi Q7">
+              <div class="car-photo">
                 <img src="./assets/car_audi_q7.webp" alt="Audi Q7 из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Немецкий</span>
-                </div>
+                <span class="car-tag">Кроссовер · Германия</span>
                 <h3 class="car-name">Audi Q7</h3>
-                <p class="car-desc">Просторный полноразмерный кроссовер для семьи и трассы.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Audi Q7">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="2">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 4. Porsche Cayenne -->
-            <article class="car-card" data-categories="german suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="3" aria-label="Открыть фото Porsche Cayenne">
+            <!-- 3. Porsche Cayenne -->
+            <article class="car-card" data-categories="german suv" data-car-id="3" tabindex="0" role="button" aria-label="Подробнее о Porsche Cayenne">
+              <div class="car-photo">
                 <img src="./assets/car_porsche_cayenne.webp" alt="Porsche Cayenne из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Немецкий</span>
-                </div>
+                <span class="car-tag">Кроссовер · Германия</span>
                 <h3 class="car-name">Porsche Cayenne</h3>
-                <p class="car-desc">Точная управляемость, спортивный характер и премиум-отделка.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Porsche Cayenne">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="3">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 5. Kia Carnival -->
-            <article class="car-card" data-categories="korean minivan">
-              <button type="button" class="car-photo-btn" data-lightbox-index="4" aria-label="Открыть фото Kia Carnival">
+            <!-- 4. Kia Carnival -->
+            <article class="car-card" data-categories="korean minivan" data-car-id="4" tabindex="0" role="button" aria-label="Подробнее о Kia Carnival">
+              <div class="car-photo">
                 <img src="./assets/car_kia_carnival.webp" alt="Kia Carnival из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Минивэн</span>
-                  <span class="car-tag">Корейский</span>
-                </div>
+                <span class="car-tag">Минивэн · Корея</span>
                 <h3 class="car-name">Kia Carnival</h3>
-                <p class="car-desc">Вместительный семейный и бизнес-минивэн с удобной трансформацией.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Kia Carnival">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="4">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 6. Hyundai Palisade -->
-            <article class="car-card" data-categories="korean suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="5" aria-label="Открыть фото Hyundai Palisade">
+            <!-- 5. Hyundai Palisade -->
+            <article class="car-card" data-categories="korean suv" data-car-id="5" tabindex="0" role="button" aria-label="Подробнее о Hyundai Palisade">
+              <div class="car-photo">
                 <img src="./assets/car_hyundai_palisade.webp" alt="Hyundai Palisade из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Корейский</span>
-                </div>
+                <span class="car-tag">Кроссовер · Корея</span>
                 <h3 class="car-name">Hyundai Palisade</h3>
-                <p class="car-desc">Флагманский кроссовер с просторным салоном и опциями комфорта.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Hyundai Palisade">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="5">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 7. Genesis GV80 -->
-            <article class="car-card" data-categories="korean suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="6" aria-label="Открыть фото Genesis GV80">
+            <!-- 6. Genesis GV80 -->
+            <article class="car-card" data-categories="korean suv" data-car-id="6" tabindex="0" role="button" aria-label="Подробнее о Genesis GV80">
+              <div class="car-photo">
                 <img src="./assets/car_genesis_gv80.webp" alt="Genesis GV80 из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Корейский</span>
-                </div>
+                <span class="car-tag">Кроссовер · Корея</span>
                 <h3 class="car-name">Genesis GV80</h3>
-                <p class="car-desc">Премиальный корейский SUV с тихой подвеской и богатой отделкой.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Genesis GV80">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="6">Подробнее / Хочу</button>
               </div>
             </article>
 
-            <!-- 8. Kia Sorento -->
-            <article class="car-card" data-categories="korean suv">
-              <button type="button" class="car-photo-btn" data-lightbox-index="7" aria-label="Открыть фото Kia Sorento">
+            <!-- 7. Kia Sorento -->
+            <article class="car-card" data-categories="korean suv" data-car-id="7" tabindex="0" role="button" aria-label="Подробнее о Kia Sorento">
+              <div class="car-photo">
                 <img src="./assets/car_kia_sorento.webp" alt="Kia Sorento из Южной Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-              </button>
+              </div>
               <div class="car-body">
-                <div class="car-tags">
-                  <span class="car-tag">Кроссовер</span>
-                  <span class="car-tag">Корейский</span>
-                </div>
+                <span class="car-tag">Кроссовер · Корея</span>
                 <h3 class="car-name">Kia Sorento</h3>
-                <p class="car-desc">Сбалансированный городской и семейный кроссовер на каждый день.</p>
-                <div class="car-action">
-                  <button type="button" class="btn btn--card" data-select-model="Kia Sorento">Хочу такую</button>
-                </div>
+                <button type="button" class="btn btn--card" data-open-car="7">Подробнее / Хочу</button>
               </div>
             </article>
           </div>
 
-          <div class="more-models reveal">
-            <p class="more-models-label">Также часто привозим — нажмите, чтобы выбрать:</p>
+          <div class="more-models">
+            <span class="more-models-label">Также привозим:</span>
             <div class="model-chips">
               <button type="button" class="model-chip" data-select-model="BMW 5 Series">BMW 5 Series</button>
               <button type="button" class="model-chip" data-select-model="Mercedes-Benz GLE">Mercedes-Benz GLE</button>
@@ -402,164 +322,132 @@
         </div>
       </section>
 
-      <!-- INSPECTION BLOCK -->
-      <section class="section section--alt" id="inspection">
+      <!-- MERGED CHECK + DELIVERY SECTION -->
+      <section class="section section--alt" id="process">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow">Контроль перед выкупом</span>
-            <h2 class="section-title">Проверка и состояние автомобиля</h2>
-            <p class="section-lead">
-              Перед принятием решения о покупке вы получаете объективную картину по конкретному экземпляру — без спешки и догадок.
-            </p>
+          <div class="section-head">
+            <span class="section-eyebrow">Прозрачно и по шагам</span>
+            <h2 class="section-title">Полная проверка и доставка под ключ</h2>
           </div>
 
-          <div class="inspection-grid reveal">
-            <div class="inspection-media">
-              <button type="button" class="media-card" data-lightbox-index="8" aria-label="Открыть фото осмотра кузова и видеофиксации">
-                <img src="./assets/process_inspection.webp" alt="Тёмный бокс осмотра автомобиля с камерой на штативе" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-                <span class="media-caption">Осмотр кузова, ЛКП и видеоотчёт</span>
-              </button>
-              <button type="button" class="media-card" data-lightbox-index="9" aria-label="Открыть фото премиального интерьера салона">
-                <img src="./assets/gallery_interior_luxury.webp" alt="Премиальный интерьер современного автомобиля из Кореи" width="1200" height="675" loading="lazy" decoding="async" />
-                <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-                <span class="media-caption">Уровень салонов и комплектаций</span>
-              </button>
-            </div>
-
-            <div class="check-list">
-              <div class="check-item">
-                <span class="check-num num">01</span>
-                <div>
-                  <h3>История и пробег</h3>
-                  <p>Сверяем доступные страховые и сервисные записи, историю владения и соответствие пробега состоянию авто.</p>
-                </div>
-              </div>
-              <div class="check-item">
-                <span class="check-num num">02</span>
-                <div>
-                  <h3>Состояние кузова и ЛКП</h3>
-                  <p>Осматриваем элементы кузова, стыки, зазоры, следы ремонтов и толщину лакокрасочного покрытия.</p>
-                </div>
-              </div>
-              <div class="check-item">
-                <span class="check-num num">03</span>
-                <div>
-                  <h3>Салон и электрика</h3>
-                  <p>Проверяем отделку, износ элементов, работу мультимедиа, климата, оптики и электронных ассистентов.</p>
-                </div>
-              </div>
-              <div class="check-item">
-                <span class="check-num num">04</span>
-                <div>
-                  <h3>Фото- и видеоотчёт до покупки</h3>
-                  <p>Отправляем подробные материалы осмотра, чтобы вы могли спокойно согласовать автомобиль до оплаты.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROCESS / LOGISTICS -->
-      <section class="section" id="process">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow">Прозрачный маршрут</span>
-            <h2 class="section-title">Как проходит доставка через таможню</h2>
-            <p class="section-lead">
-              Пошаговое сопровождение от вашей анкеты до передачи автомобиля и документов в вашем городе.
-            </p>
+          <div class="process-media-row">
+            <button type="button" class="media-card" data-lightbox-index="8" aria-label="Открыть фото проверки кузова и видеофиксации">
+              <img src="./assets/process_inspection.webp" alt="Осмотр автомобиля в боксе с камерой видеоотчёта" width="1200" height="675" loading="lazy" decoding="async" />
+              <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
+              <span class="media-caption">Осмотр кузова, ЛКП и видеоотчёт</span>
+            </button>
+            <button type="button" class="media-card" data-lightbox-index="10" aria-label="Открыть фото морской отправки из порта">
+              <img src="./assets/process_logistics_port.webp" alt="Судно-автовоз в порту в сумерках" width="1200" height="675" loading="lazy" decoding="async" />
+              <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
+              <span class="media-caption">Отправка паромом и таможня РФ</span>
+            </button>
           </div>
 
-          <button type="button" class="port-banner reveal" data-lightbox-index="10" aria-label="Открыть фото порта и судна-автовоза">
-            <img src="./assets/process_logistics_port.webp" alt="Судно-автовоз в порту в сумерках и автомобили перед погрузкой" width="1200" height="675" loading="lazy" decoding="async" />
-            <span class="zoom-hint" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
-            <div class="port-banner-caption">
-              <span>Морская отправка из Южной Кореи и таможенное оформление в РФ</span>
-            </div>
-          </button>
-
-          <div class="steps-grid reveal">
-            <article class="step-card">
+          <ol class="steps-row" aria-label="Этапы работы">
+            <li class="step-pill">
               <span class="step-num num">01</span>
-              <h3>Анкета и бюджет</h3>
-              <p>Вы отправляете параметры желаемого авто, приоритеты и ориентир по бюджету.</p>
-            </article>
-            <article class="step-card">
+              <span class="step-title">Ваша анкета</span>
+            </li>
+            <li class="step-pill">
               <span class="step-num num">02</span>
-              <h3>Поиск вариантов в Корее</h3>
-              <p>Отбираем подходящие автомобили на корейском рынке и согласовываем список для проверки.</p>
-            </article>
-            <article class="step-card">
+              <span class="step-title">Подбор в Корее</span>
+            </li>
+            <li class="step-pill step-pill--wide">
               <span class="step-num num">03</span>
-              <h3>Проверка и видеоотчёт</h3>
-              <p>Проводим осмотр выбранной машины и направляем вам фото, видео и комментарии по состоянию.</p>
-            </article>
-            <article class="step-card">
+              <span class="step-title">Полный видеообзор и проверка дефектов</span>
+            </li>
+            <li class="step-pill">
               <span class="step-num num">04</span>
-              <h3>Покупка и таможня в РФ</h3>
-              <p>Сопровождаем выкуп, экспортную отправку паромом и таможенное оформление в России.</p>
-            </article>
-            <article class="step-card">
+              <span class="step-title">Таможня РФ</span>
+            </li>
+            <li class="step-pill">
               <span class="step-num num">05</span>
-              <h3>Доставка в ваш город</h3>
-              <p>Организуем логистику до вашего региона и передаём автомобиль с полным комплектом документов.</p>
-            </article>
-          </div>
+              <span class="step-title">Доставка в город</span>
+            </li>
+          </ol>
+
+          <button type="button" class="interior-strip" data-lightbox-index="9" aria-label="Открыть фото премиального салона">
+            <img src="./assets/gallery_interior_luxury.webp" alt="Премиальный интерьер и комплектация салона" width="1200" height="675" loading="lazy" decoding="async" />
+            <span class="interior-strip-overlay">
+              <span class="interior-strip-title">Подберём любую комплектацию и салон</span>
+              <span class="zoom-hint zoom-hint--inline" aria-hidden="true"><svg><use href="#icon-zoom" /></svg></span>
+            </span>
+          </button>
         </div>
       </section>
 
-      <!-- MAIN REQUEST FORM -->
-      <section class="section section--alt" id="request-form">
+      <!-- COMPACT 2-STEP REQUEST FORM -->
+      <section class="section" id="request-form">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow">Заявка на подбор</span>
-            <h2 class="section-title">Интерактивная анкета параметров</h2>
-            <p class="section-lead">
-              Заполните нужные пункты — справа сформируется готовое сообщение для отправки в WhatsApp или Telegram. Черновик автоматически сохраняется в браузере.
-            </p>
+          <div class="section-head">
+            <span class="section-eyebrow">Индивидуальный расчёт</span>
+            <h2 class="section-title">Анкета подбора автомобиля</h2>
           </div>
 
-          <div class="form-layout reveal">
-            <!-- FORM INPUTS -->
-            <div class="form-panel">
-              <div class="form-top-row">
-                <div>
-                  <div class="form-top-title">Параметры автомобиля</div>
-                  <div class="draft-indicator" id="draft-indicator">Автосохранение черновика включено</div>
-                </div>
-                <button type="button" class="clear-btn" id="clear-form-btn">Очистить форму</button>
+          <div class="form-panel">
+            <div class="form-header-row">
+              <div class="step-tabs" role="tablist" aria-label="Шаги анкеты">
+                <button
+                  type="button"
+                  class="step-tab is-active"
+                  id="tab-step-1"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="form-step-1"
+                  data-step="1"
+                >
+                  <span class="step-tab-num num">1</span>
+                  <span>Основное</span>
+                </button>
+                <button
+                  type="button"
+                  class="step-tab"
+                  id="tab-step-2"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="form-step-2"
+                  data-step="2"
+                >
+                  <span class="step-tab-num num">2</span>
+                  <span>Детали и отправка</span>
+                </button>
               </div>
+              <div class="form-util">
+                <span class="draft-indicator" id="draft-indicator">Черновик сохраняется</span>
+                <button type="button" class="clear-btn" id="clear-form-btn">Очистить</button>
+              </div>
+            </div>
 
+            <div class="form-progress-track" aria-hidden="true">
+              <div class="form-progress-fill" id="form-progress-fill"></div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="form-step" id="form-step-1" role="tabpanel" aria-labelledby="tab-step-1">
               <div class="fields-grid">
-                <!-- 1. Model -->
-                <div class="field field--full">
-                  <label class="field-label" for="f-model"><span class="field-idx num">1.</span> Марка и модель</label>
-                  <input class="input" id="f-model" type="text" placeholder="Например: BMW X5, Kia Carnival или любой вариант" autocomplete="off" />
+                <div class="field">
+                  <label class="field-label" for="f-model">Марка и модель</label>
+                  <input class="input" id="f-model" type="text" placeholder="BMW X5, Kia Carnival или любой вариант" autocomplete="off" />
                 </div>
 
-                <!-- 2. Year -->
+                <div class="field">
+                  <label class="field-label" for="f-budget">Бюджет</label>
+                  <input class="input num" id="f-budget" type="text" placeholder="Например: 3 500 000 ₽ или в валюте" />
+                </div>
+
                 <div class="field field--full">
-                  <label class="field-label" for="f-year"><span class="field-idx num">2.</span> Год выпуска</label>
-                  <div class="chip-row" role="group" aria-label="Быстрый выбор года выпуска">
+                  <label class="field-label" for="f-year">Год выпуска</label>
+                  <div class="chip-row" role="group" aria-label="Год выпуска">
                     <button type="button" class="form-chip num" data-chip-target="year" data-chip-value="2020+" aria-pressed="false">2020+</button>
                     <button type="button" class="form-chip num" data-chip-target="year" data-chip-value="2022+" aria-pressed="false">2022+</button>
                     <button type="button" class="form-chip num" data-chip-target="year" data-chip-value="2023+" aria-pressed="false">2023+</button>
                     <button type="button" class="form-chip" data-chip-target="year" data-chip-value="Не принципиально" aria-pressed="false">Не принципиально</button>
                   </div>
-                  <input class="input num" id="f-year" type="text" placeholder="Или укажите свой диапазон, например 2021–2024" />
+                  <input class="input num" id="f-year" type="text" placeholder="Или свой диапазон, например 2021–2024" />
                 </div>
 
-                <!-- 3. Trim -->
-                <div class="field field--full">
-                  <label class="field-label" for="f-trim"><span class="field-idx num">3.</span> Комплектация</label>
-                  <input class="input" id="f-trim" type="text" placeholder="Например: M Sport, Signature, панорама, вентиляция сидений" />
-                </div>
-
-                <!-- 4. Engine -->
-                <div class="field field--full">
-                  <span class="field-label"><span class="field-idx num">4.</span> Двигатель (тип и объём)</span>
+                <div class="field">
+                  <span class="field-label">Двигатель (тип и объём)</span>
                   <div class="chip-row" role="group" aria-label="Тип двигателя">
                     <button type="button" class="form-chip" data-chip-target="engineType" data-chip-value="Бензин" aria-pressed="false">Бензин</button>
                     <button type="button" class="form-chip" data-chip-target="engineType" data-chip-value="Дизель" aria-pressed="false">Дизель</button>
@@ -567,12 +455,11 @@
                     <button type="button" class="form-chip" data-chip-target="engineType" data-chip-value="Электро" aria-pressed="false">Электро</button>
                     <button type="button" class="form-chip" data-chip-target="engineType" data-chip-value="Не важно" aria-pressed="false">Не важно</button>
                   </div>
-                  <input class="input num" id="f-engine-volume" type="text" placeholder="Объём двигателя, например: 2.0 л, 3.0 л" aria-label="Объём двигателя" />
+                  <input class="input num" id="f-engine-volume" type="text" placeholder="Объём, например: 2.0 л, 3.0 л" aria-label="Объём двигателя" />
                 </div>
 
-                <!-- 5. Gearbox -->
-                <div class="field field--full">
-                  <span class="field-label"><span class="field-idx num">5.</span> Коробка передач</span>
+                <div class="field">
+                  <span class="field-label">Коробка передач</span>
                   <div class="chip-row" role="group" aria-label="Коробка передач">
                     <button type="button" class="form-chip" data-chip-target="gearbox" data-chip-value="Автомат" aria-pressed="false">Автомат</button>
                     <button type="button" class="form-chip" data-chip-target="gearbox" data-chip-value="Робот" aria-pressed="false">Робот</button>
@@ -581,32 +468,38 @@
                     <button type="button" class="form-chip" data-chip-target="gearbox" data-chip-value="Не важно" aria-pressed="false">Не важно</button>
                   </div>
                 </div>
+              </div>
 
-                <!-- 6. Colors -->
-                <div class="field field--full">
-                  <label class="field-label" for="f-color"><span class="field-idx num">6.</span> Цвет кузова и салона</label>
-                  <input class="input" id="f-color" type="text" placeholder="Например: чёрный кузов, тёмный салон" />
+              <div class="step-footer">
+                <p class="form-hint-inline">Если какой-либо параметр не принципиален, так и укажите.</p>
+                <button type="button" class="btn btn--primary" id="next-step-btn">Далее →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-step" id="form-step-2" role="tabpanel" aria-labelledby="tab-step-2" hidden>
+              <div class="fields-grid">
+                <div class="field">
+                  <label class="field-label" for="f-trim">Комплектация</label>
+                  <input class="input" id="f-trim" type="text" placeholder="M Sport, Signature, панорама" />
                 </div>
 
-                <!-- 7. Mileage -->
+                <div class="field">
+                  <label class="field-label" for="f-color">Цвет кузова и салона</label>
+                  <input class="input" id="f-color" type="text" placeholder="Чёрный кузов, тёмный салон" />
+                </div>
+
                 <div class="field field--full">
-                  <label class="field-label" for="f-mileage"><span class="field-idx num">7.</span> Максимальный пробег</label>
-                  <div class="chip-row" role="group" aria-label="Быстрый выбор пробега">
+                  <label class="field-label" for="f-mileage">Максимальный пробег</label>
+                  <div class="chip-row" role="group" aria-label="Максимальный пробег">
                     <button type="button" class="form-chip num" data-chip-target="mileage" data-chip-value="до 30 000 км" aria-pressed="false">до 30 000 км</button>
                     <button type="button" class="form-chip num" data-chip-target="mileage" data-chip-value="до 60 000 км" aria-pressed="false">до 60 000 км</button>
                     <button type="button" class="form-chip num" data-chip-target="mileage" data-chip-value="до 100 000 км" aria-pressed="false">до 100 000 км</button>
                     <button type="button" class="form-chip" data-chip-target="mileage" data-chip-value="Не важно" aria-pressed="false">Не важно</button>
                   </div>
-                  <input class="input num" id="f-mileage" type="text" placeholder="Или укажите свой лимит пробега" />
+                  <input class="input num" id="f-mileage" type="text" placeholder="Или свой лимит пробега" />
                 </div>
 
-                <!-- 8. Budget -->
-                <div class="field field--full">
-                  <label class="field-label" for="f-budget"><span class="field-idx num">8.</span> Бюджет на покупку автомобиля</label>
-                  <input class="input num" id="f-budget" type="text" placeholder="Например: 3 500 000 ₽ или в валюте" />
-                </div>
-
-                <!-- Extras -->
                 <div class="field">
                   <label class="field-label" for="f-name">Имя</label>
                   <input class="input" id="f-name" type="text" placeholder="Как к вам обращаться" autocomplete="name" />
@@ -614,51 +507,43 @@
 
                 <div class="field">
                   <label class="field-label" for="f-city">Город доставки</label>
-                  <input class="input" id="f-city" type="text" placeholder="Например: Москва, Казань, Краснодар" autocomplete="address-level2" />
+                  <input class="input" id="f-city" type="text" placeholder="Москва, Казань, Краснодар" autocomplete="address-level2" />
                 </div>
 
                 <div class="field field--full">
-                  <label class="field-label" for="f-comment">Комментарий или ссылка на объявление</label>
-                  <textarea class="textarea" id="f-comment" placeholder="Дополнительные пожелания по срокам, опциям или ссылка на понравившийся пример"></textarea>
+                  <label class="field-label" for="f-comment">Комментарий или ссылка</label>
+                  <textarea class="textarea" id="f-comment" rows="2" placeholder="Пожелания или ссылка на объявление"></textarea>
                 </div>
               </div>
 
-              <p class="form-hint">Если какой-либо параметр не принципиален, так и укажите.</p>
-
-              <!-- Photo attachments -->
-              <div class="upload-box">
-                <div class="upload-head">
-                  <div>
-                    <div class="upload-title">Прикрепить фото-примеры (необязательно)</div>
-                    <div class="upload-sub">До 5 изображений — удобно для ориентира по кузову, цвету или салону</div>
-                  </div>
-                  <span class="preview-badge num" id="photo-count">0 / 5</span>
-                </div>
-                <div class="upload-actions">
-                  <label class="file-label" for="f-photos">
-                    <svg width="16" height="16"><use href="#icon-upload" /></svg>
-                    <span>Выбрать фото</span>
-                  </label>
-                  <input class="sr-only" id="f-photos" type="file" accept="image/*" multiple />
-                  <button type="button" class="btn btn--ghost btn--sm" id="share-photos-btn" hidden>
-                    <svg><use href="#icon-share" /></svg>
-                    <span>Поделиться с фото</span>
-                  </button>
-                </div>
-                <div class="thumbs-grid" id="photo-thumbs"></div>
+              <!-- Compact Upload -->
+              <div class="upload-bar">
+                <label class="file-label" for="f-photos">
+                  <svg width="16" height="16"><use href="#icon-upload" /></svg>
+                  <span>Прикрепить фото (до 5)</span>
+                </label>
+                <input class="sr-only" id="f-photos" type="file" accept="image/*" multiple />
+                <span class="preview-badge num" id="photo-count">0 / 5</span>
+                <button type="button" class="btn btn--ghost btn--sm" id="share-photos-btn" hidden>
+                  <svg><use href="#icon-share" /></svg>
+                  <span>Поделиться с фото</span>
+                </button>
               </div>
-            </div>
+              <div class="thumbs-grid" id="photo-thumbs"></div>
 
-            <!-- LIVE PREVIEW & SEND -->
-            <aside class="preview-panel" aria-label="Предпросмотр заявки">
-              <div class="preview-header">
-                <h3>Текст анкеты</h3>
-                <span class="preview-badge">Предпросмотр</span>
-              </div>
+              <p class="form-hint-inline form-hint-step2">Если какой-либо параметр не принципиален, так и укажите.</p>
 
-              <pre class="preview-text" id="request-preview"></pre>
+              <!-- Collapsible Preview -->
+              <details class="preview-details">
+                <summary>
+                  <span>Посмотреть текст заявки перед отправкой</span>
+                  <svg class="details-chevron" width="16" height="16" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
+                </summary>
+                <pre class="preview-text" id="request-preview"></pre>
+              </details>
 
-              <div class="preview-actions">
+              <!-- Actions -->
+              <div class="send-actions">
                 <button type="button" class="btn btn--wa" id="send-wa-btn">
                   <svg><use href="#icon-wa" /></svg>
                   <span>Отправить в WhatsApp</span>
@@ -669,36 +554,35 @@
                 </button>
                 <button type="button" class="btn btn--ghost" id="copy-request-btn">
                   <svg><use href="#icon-copy" /></svg>
-                  <span>Скопировать анкету</span>
+                  <span>Скопировать</span>
                 </button>
               </div>
 
-              <p class="preview-contact-note">
-                Единый контакт KOREALINE:<br />
-                <strong class="num">+7 964 012 87 22</strong> · WhatsApp и Telegram
-              </p>
-            </aside>
+              <div class="step-back-row">
+                <button type="button" class="clear-btn" id="prev-step-btn">← Назад к шагу 1</button>
+                <span class="contact-mini num">+7 964 012 87 22 · WhatsApp / Telegram</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="section" id="faq">
+      <!-- COMPACT FAQ (ALL COLLAPSED) -->
+      <section class="section section--alt section--faq" id="faq">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-eyebrow">Коротко и по делу</span>
+          <div class="section-head">
             <h2 class="section-title">Частые вопросы</h2>
           </div>
 
-          <div class="faq-list reveal">
-            <div class="faq-item is-open">
-              <button type="button" class="faq-q" aria-expanded="true">
-                <span>Что именно проверяется перед покупкой?</span>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Что проверяется перед покупкой?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p>Смотрим доступную историю и страховые записи, показания пробега, состояние кузова и ЛКП, салона, электрики и опций. Итог передаём в виде фото- и видеоотчёта с честным описанием замечаний до согласования выкупа.</p>
+                  <p>История, пробег, окрасы, кузов и дефекты/сколы, салон, электрика и ходовая. До оплаты вы получаете полное видео и детальные фото.</p>
                 </div>
               </div>
             </div>
@@ -710,95 +594,93 @@
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p>Сроки складываются из времени поиска подходящего экземпляра, согласования и осмотра в Корее, графика отправки судна-автовоза, прохождения таможни и логистики до вашего города. Ориентир обсуждаем индивидуально при подборе.</p>
+                  <p>От поиска и осмотра конкретного авто в Корее, графика судна-автовоза, таможни РФ и логистики до вашего города.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">
-                <span>Как считается итоговая стоимость под ключ?</span>
+                <span>Как считается итоговая стоимость?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p>Цена зависит от конкретного автомобиля в Корее, курса валют на момент расчёта, объёма и возраста двигателя, таможенных платежей и доставки до вашего региона. На сайте нет усреднённых цен — расчёт делается индивидуально под параметры анкеты.</p>
+                  <p>Индивидуально: цена машины в Корее, курс валют, возраст и объём двигателя, таможня и доставка в ваш регион.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">
-                <span>Можно ли найти редкую модель или конкретную комплектацию?</span>
+                <span>Можно ли найти редкую модель или комплектацию?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p>Да, укажите желаемую модель, цвет или опции в анкете либо приложите ссылку/фото примера. Проверим текущие предложения на корейском рынке и честно сообщим, что доступно в вашем бюджете.</p>
+                  <p>Да — укажите пожелания или прикрепите фото/ссылку в анкете. Проверим рынок и честно скажем, что доступно в бюджете.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">
-                <span>Как передаётся заявка с сайта?</span>
+                <span>Как передаётся заявка?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p>Анкета не отправляется в скрытую базу: сайт формирует готовое сообщение и копирует его в буфер, после чего вы сами отправляете текст (и при желании фото) напрямую в WhatsApp или Telegram на номер +7 964 012 87 22.</p>
+                  <p>Сайт формирует готовый текст и копирует его в буфер — вы сами отправляете его в WhatsApp или Telegram на +7 964 012 87 22.</p>
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- SHARE ROW -->
-          <div class="share-row reveal">
-            <p>Выбираете автомобиль вместе с близкими или коллегами? Сохраните ссылку или отправьте им сайт.</p>
-            <button type="button" class="btn btn--ghost btn--sm" id="share-site-btn">
-              <svg><use href="#icon-share" /></svg>
-              <span>Поделиться сайтом</span>
-            </button>
           </div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- FOOTER -->
+  <!-- COMPACT FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img
-        src="./assets/logo_korealine_main.webp"
-        alt="KOREALINE"
-        class="footer-logo"
-        width="640"
-        height="389"
-        loading="lazy"
-        decoding="async"
-      />
-      <a href="tel:+79640128722" class="footer-phone num">+7 964 012 87 22</a>
-      <div class="footer-socials">
-        <a href="https://wa.me/79640128722" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
-          <svg><use href="#icon-wa" /></svg>
-          <span>WhatsApp</span>
-        </a>
-        <a href="https://t.me/+79640128722" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
-          <svg><use href="#icon-tg" /></svg>
-          <span>Telegram</span>
-        </a>
+      <div class="footer-brand">
+        <img
+          src="./assets/logo_korealine_main.webp"
+          alt="KOREALINE"
+          class="footer-logo"
+          width="640"
+          height="389"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-      <p class="footer-note">Расчёт и подбор выполняются индивидуально по параметрам анкеты.</p>
-      <div class="footer-bottom">
-        <span>© KOREALINE · Подбор и доставка автомобилей из Южной Кореи</span>
-        <button type="button" class="footer-policy-btn" id="open-policy-btn">Уведомление и политика</button>
+      <div class="footer-contact-col">
+        <a href="tel:+79640128722" class="footer-phone num">+7 964 012 87 22</a>
+        <div class="footer-socials">
+          <a href="https://wa.me/79640128722" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+            <svg><use href="#icon-wa" /></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://t.me/+79640128722" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+            <svg><use href="#icon-tg" /></svg>
+            <span>Telegram</span>
+          </a>
+          <button type="button" class="btn btn--ghost btn--sm" id="share-site-btn" aria-label="Поделиться сайтом">
+            <svg><use href="#icon-share" /></svg>
+            <span>Поделиться</span>
+          </button>
+        </div>
       </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© KOREALINE · Расчёт выполняется индивидуально по анкете</span>
+      <button type="button" class="footer-policy-btn" id="open-policy-btn">Уведомление</button>
     </div>
   </footer>
 
   <!-- MOBILE FIXED BOTTOM BAR -->
   <div class="mobile-bar" role="region" aria-label="Быстрые действия">
-    <a href="#request-form" class="btn btn--primary">Заполнить анкету</a>
+    <a href="#request-form" class="btn btn--primary">Подобрать авто</a>
     <a
       href="https://wa.me/79640128722"
       target="_blank"
@@ -823,6 +705,46 @@
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Наверх" title="Наверх">
     <svg width="18" height="18"><use href="#icon-arrow-up" /></svg>
   </button>
+
+  <!-- CAR DETAIL MODAL -->
+  <div class="modal" id="car-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="car-modal-title">
+    <div class="modal-card car-modal-card">
+      <button type="button" class="lb-close car-modal-close" id="close-car-modal-btn" aria-label="Закрыть окно">×</button>
+      <button type="button" class="car-modal-photo" id="car-modal-zoom-btn" aria-label="Увеличить фото в лайтбоксе">
+        <img id="car-modal-img" src="" alt="" />
+        <span class="car-modal-zoom-badge">
+          <svg width="14" height="14"><use href="#icon-zoom" /></svg>
+          <span>Увеличить</span>
+        </span>
+      </button>
+      <div class="car-modal-body">
+        <span class="car-tag" id="car-modal-tag"></span>
+        <h3 class="car-modal-title" id="car-modal-title"></h3>
+
+        <div class="car-modal-check">
+          <p class="car-modal-check-head">Что проверим и отправим по этому авто перед покупкой:</p>
+          <ul class="car-modal-list">
+            <li>
+              <svg width="15" height="15" aria-hidden="true"><use href="#icon-check" /></svg>
+              <span>Полное видео машины (кузов, салон, работа двигателя)</span>
+            </li>
+            <li>
+              <svg width="15" height="15" aria-hidden="true"><use href="#icon-check" /></svg>
+              <span>Детальные фото всех элементов и возможных дефектов/сколов</span>
+            </li>
+            <li>
+              <svg width="15" height="15" aria-hidden="true"><use href="#icon-check" /></svg>
+              <span>Проверка истории, пробега, окрасов, электроники и ходовой</span>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn--primary btn--sheen car-modal-cta" id="car-modal-request-btn">
+          Запросить расчёт по этой модели
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- FULLSCREEN LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фотографии">
@@ -852,9 +774,8 @@
         <h3 id="policy-modal-title">Уведомление и обработка данных</h3>
         <button type="button" class="lb-close" id="close-policy-btn" aria-label="Закрыть окно">×</button>
       </div>
-      <p>Сайт KOREALINE носит информационный характер и не является публичной офертой. Изображения моделей используются как примеры направлений подбора.</p>
-      <p>Заполненные в анкете поля сохраняются только локально в вашем браузере (localStorage) для удобства редактирования и никуда не отправляются автоматически. Передача заявки происходит только тогда, когда вы сами открываете WhatsApp или Telegram и отправляете сообщение на номер +7 964 012 87 22.</p>
-      <p>Вы можете очистить сохранённый черновик в любой момент кнопкой «Очистить форму».</p>
+      <p>Сайт KOREALINE носит информационный характер и не является публичной офертой.</p>
+      <p>Данные анкеты сохраняются только локально в вашем браузере (localStorage) и никуда не отправляются автоматически. Сообщение уходит только при вашем открытии WhatsApp или Telegram (+7 964 012 87 22).</p>
     </div>
   </div>
 

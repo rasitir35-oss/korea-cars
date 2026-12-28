@@ -18,8 +18,7 @@
     { src: "./assets/car_kia_sorento.webp", title: "Kia Sorento — Кроссовер (Корея)" },
     { src: "./assets/process_inspection.webp", title: "Проверка кузова, ЛКП и видеоотчёт до покупки" },
     { src: "./assets/gallery_interior_luxury.webp", title: "Уровень салонов и комплектаций в Корее" },
-    { src: "./assets/process_logistics_port.webp", title: "Отправка автомобильным паромом из порта" },
-    { src: "./assets/hero_seoul_cars.webp", title: "Подбор автомобилей в Южной Корее — KOREALINE" }
+    { src: "./assets/process_logistics_port.webp", title: "Отправка автомобильным паромом из порта" }
   ];
 
   // ---------- Toast ----------
@@ -195,8 +194,10 @@
     });
   }
   buildThumbs();
+  if (lbCounter) lbCounter.textContent = LIGHTBOX_ITEMS.length ? `1 / ${LIGHTBOX_ITEMS.length}` : "0 / 0";
 
   function showLightboxSlide(idx) {
+    if (!LIGHTBOX_ITEMS.length) return;
     lbIndex = (idx + LIGHTBOX_ITEMS.length) % LIGHTBOX_ITEMS.length;
     const item = LIGHTBOX_ITEMS[lbIndex];
     if (lbImg) {
@@ -392,8 +393,8 @@
         });
       }
       if (data.chipValues) {
-        chipValues.engineType = data.chipValues.engineType || "";
-        chipValues.gearbox = data.chipValues.gearbox || "";
+        chipValues.engineType = typeof data.chipValues.engineType === "string" ? data.chipValues.engineType : "";
+        chipValues.gearbox = typeof data.chipValues.gearbox === "string" ? data.chipValues.gearbox : "";
       }
       if (draftBadge) draftBadge.textContent = "Черновик восстановлен";
     } catch (_) {
@@ -566,23 +567,29 @@
   if (waBtn) {
     waBtn.addEventListener("click", () => {
       const msg = buildMessage();
-      copyText(msg);
+      const copyPromise = copyText(msg);
       const url = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank", "noopener,noreferrer");
-      showToast("Анкета скопирована и открыта в WhatsApp");
+      copyPromise.then((ok) => {
+        showToast(ok ? "Анкета скопирована и открыта в WhatsApp" : "Открыт WhatsApp — проверьте текст анкеты");
+      });
     });
   }
 
   if (tgBtn) {
     tgBtn.addEventListener("click", () => {
       const msg = buildMessage();
-      copyText(msg);
+      const copyPromise = copyText(msg);
       const url = `https://t.me/${PHONE_TG}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank", "noopener,noreferrer");
-      showToast(
-        "Анкета скопирована — если текст не подставился в Telegram, просто вставьте и отправьте",
-        4600
-      );
+      copyPromise.then((ok) => {
+        showToast(
+          ok
+            ? "Анкета скопирована — если текст не подставился в Telegram, просто вставьте и отправьте"
+            : "Открыт Telegram — если текст не подставился, нажмите «Скопировать анкету»",
+          4600
+        );
+      });
     });
   }
 

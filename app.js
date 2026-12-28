@@ -22,7 +22,11 @@
     ...CAR_MODELS.map((c) => ({ src: c.src, title: `${c.name} — ${c.tag}` })),
     { src: "./assets/process_inspection.webp", title: "Осмотр кузова, ЛКП и видеоотчёт" },
     { src: "./assets/gallery_interior_luxury.webp", title: "Подберём любую комплектацию и салон" },
-    { src: "./assets/process_logistics_port.webp", title: "Отправка паромом и таможня РФ" }
+    { src: "./assets/process_logistics_port.webp", title: "Отправка паромом и таможня РФ" },
+    { src: "./assets/detail_bmw_x5_rear.webp", title: "BMW X5 — вид сзади (кузов и оптика)" },
+    { src: "./assets/detail_genesis_gv80_side.webp", title: "Genesis GV80 — боковой профиль и зазоры" },
+    { src: "./assets/detail_alloy_wheel_brake.webp", title: "Диск, резина и тормозной механизм" },
+    { src: "./assets/detail_mercedes_e_rear.webp", title: "Mercedes-Benz E-Class — вид сзади и ЛКП" }
   ];
 
   // ---------- Toast ----------
@@ -71,18 +75,27 @@
   const header = document.getElementById("site-header");
   const progressBar = document.getElementById("scroll-progress");
   const scrollTopBtn = document.getElementById("scroll-top-btn");
+  let scrollRafId = null;
 
-  function onScroll() {
+  function updateScrollUI() {
+    scrollRafId = null;
     const y = window.scrollY || document.documentElement.scrollTop;
     if (header) header.classList.toggle("is-scrolled", y > 24);
     if (progressBar) {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progressBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100)).toFixed(2)}%`;
+      const ratio = Math.min(1, Math.max(0, y / max));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     if (scrollTopBtn) scrollTopBtn.classList.toggle("is-visible", y > 420);
   }
+
+  function onScroll() {
+    if (scrollRafId !== null) return;
+    scrollRafId = window.requestAnimationFrame(updateScrollUI);
+  }
+
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  updateScrollUI();
 
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener("click", () => {
@@ -155,6 +168,7 @@
       img.src = item.src;
       img.alt = item.title;
       img.loading = "lazy";
+      img.decoding = "async";
       btn.appendChild(img);
       btn.addEventListener("click", () => showLightboxSlide(idx));
       lbThumbs.appendChild(btn);
@@ -200,12 +214,26 @@
     if (lbLastFocus && typeof lbLastFocus.focus === "function") lbLastFocus.focus();
   }
 
+  let isScrollLocked = false;
   function syncBodyScrollLock() {
     const anyOpen =
       (lightbox && lightbox.classList.contains("is-open")) ||
       (carModal && carModal.classList.contains("is-open")) ||
       (policyModal && policyModal.classList.contains("is-open"));
-    document.body.style.overflow = anyOpen ? "hidden" : "";
+    if (anyOpen && !isScrollLocked) {
+      const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      document.body.style.overflow = "hidden";
+      if (sbw > 0) {
+        document.body.style.paddingRight = `${sbw}px`;
+        if (header) header.style.paddingRight = `${sbw}px`;
+      }
+      isScrollLocked = true;
+    } else if (!anyOpen && isScrollLocked) {
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+      if (header) header.style.paddingRight = "";
+      isScrollLocked = false;
+    }
   }
 
   document.querySelectorAll("[data-lightbox-index]").forEach((el) => {
@@ -249,10 +277,36 @@
   const carModalImg = document.getElementById("car-modal-img");
   const carModalTag = document.getElementById("car-modal-tag");
   const carModalTitle = document.getElementById("car-modal-title");
+  const carModalThumbs = document.getElementById("car-modal-thumbs");
   const carModalCloseBtn = document.getElementById("close-car-modal-btn");
   const carModalZoomBtn = document.getElementById("car-modal-zoom-btn");
   const carModalRequestBtn = document.getElementById("car-modal-request-btn");
   let activeCarIdx = 0;
+
+  function renderCarModalThumbs(carIdx) {
+    if (!carModalThumbs) return;
+    let order = [11, 12, 13, 14, 8, 9];
+    if (carIdx === 1) order = [14, 13, 11, 12, 8, 9];
+    else if (carIdx === 6) order = [12, 13, 11, 14, 8, 9];
+    carModalThumbs.innerHTML = "";
+    order.forEach((lbIdx) => {
+      const item = LIGHTBOX_ITEMS[lbIdx];
+      if (!item) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "car-modal-thumb";
+      btn.setAttribute("aria-label", item.title);
+      btn.title = item.title;
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      btn.appendChild(img);
+      btn.addEventListener("click", () => openLightbox(lbIdx));
+      carModalThumbs.appendChild(btn);
+    });
+  }
 
   function openCarModal(idx) {
     const car = CAR_MODELS[idx];
@@ -264,6 +318,7 @@
     }
     if (carModalTag) carModalTag.textContent = car.tag;
     if (carModalTitle) carModalTitle.textContent = car.name;
+    renderCarModalThumbs(idx);
     carModal.classList.add("is-open");
     carModal.setAttribute("aria-hidden", "false");
     syncBodyScrollLock();
@@ -349,8 +404,22 @@
       tab2.classList.toggle("is-active", !isOne);
       tab2.setAttribute("aria-selected", String(!isOne));
     }
-    if (panel1) panel1.hidden = !isOne;
-    if (panel2) panel2.hidden = isOne;
+    if (panel1) {
+      panel1.hidden = !isOne;
+      panel1.classList.remove("is-entering");
+      if (isOne) {
+        void panel1.offsetWidth;
+        panel1.classList.add("is-entering");
+      }
+    }
+    if (panel2) {
+      panel2.hidden = isOne;
+      panel2.classList.remove("is-entering");
+      if (!isOne) {
+        void panel2.offsetWidth;
+        panel2.classList.add("is-entering");
+      }
+    }
     if (stepFill) stepFill.style.width = isOne ? "50%" : "100%";
     if (scrollToForm && formSection) {
       formSection.scrollIntoView({ behavior: "smooth", block: "start" });
